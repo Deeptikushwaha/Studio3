@@ -1,0 +1,332 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+
+@layer base {
+  :root {
+    --font-family-sans: "Inter", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+    --color-background: #ffffff;
+    --color-foreground: #0a0a0a;
+    --color-card: #ffffff;
+    --color-card-foreground: #0a0a0a;
+    --color-popover: #ffffff;
+    --color-popover-foreground: #0a0a0a;
+    --color-primary: #3b82f6;
+    --color-primary-foreground: #fafaf9;
+    --color-secondary: #f5f5f4;
+    --color-secondary-foreground: #0a0a0a;
+    --color-muted: #f5f5f4;
+    --color-muted-foreground: #737373;
+    --color-accent: #f5f5f4;
+    --color-accent-foreground: #0a0a0a;
+    --color-destructive: #dc2626;
+    --color-destructive-foreground: #fafaf9;
+    --color-border: #e7e5e4;
+    --color-input: #e7e5e4;
+    --color-ring: #3b82f6;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --color-background: #0a0a0a;
+    --color-foreground: #fafaf9;
+    --color-card: #0a0a0a;
+    --color-card-foreground: #fafaf9;
+    --color-popover: #0a0a0a;
+    --color-popover-foreground: #fafaf9;
+    --color-primary: #f97316;
+    --color-primary-foreground: #0a0a0a;
+    --color-secondary: #1c1917;
+    --color-secondary-foreground: #fafaf9;
+    --color-muted: #1c1917;
+    --color-muted-foreground: #a8a29e;
+    --color-accent: #1c1917;
+    --color-accent-foreground: #fafaf9;
+    --color-destructive: #dc2626;
+    --color-destructive-foreground: #fafaf9;
+    --color-border: #292524;
+    --color-input: #292524;
+    --color-ring: #60a5fa;
+  }
+}
+
+
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Animated Background Styles */
+  .triangle-orange {
+    width: 0;
+    height: 0;
+    border-left: 40px solid transparent;
+    border-right: 40px solid transparent;
+    border-bottom: 70px solid rgba(59, 130, 246, 0.05);
+  }
+
+  .triangle-orange-small {
+    width: 0;
+    height: 0;
+    border-left: 30px solid transparent;
+    border-right: 30px solid transparent;
+    border-bottom: 50px solid rgba(37, 99, 235, 0.04);
+  }
+
+  .w-15 {
+    width: 3.75rem;
+  }
+
+  .h-15 {
+    height: 3.75rem;
+  }
+
+  .bg-gradient-radial {
+    background: radial-gradient(circle, var(--tw-gradient-stops));
+  }
+
+  /* Animation Keyframes */
+  @keyframes gradient-shift {
+    0%, 100% { 
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.02) 0%, rgba(96, 165, 250, 0.01) 25%, rgba(37, 99, 235, 0.02) 50%, rgba(29, 78, 216, 0.01) 75%, rgba(30, 64, 175, 0.02) 100%);
+    }
+    50% { 
+      background: linear-gradient(135deg, rgba(30, 64, 175, 0.02) 0%, rgba(29, 78, 216, 0.01) 25%, rgba(37, 99, 235, 0.015) 50%, rgba(96, 165, 250, 0.02) 75%, rgba(59, 130, 246, 0.01) 100%);
+    }
+  }
+
+  @keyframes gradient-shift-2 {
+    0%, 100% { 
+      background: radial-gradient(ellipse at top, rgba(147, 197, 253, 0.015) 0%, rgba(96, 165, 250, 0.008) 40%, transparent 70%);
+    }
+    50% { 
+      background: radial-gradient(ellipse at bottom, rgba(37, 99, 235, 0.012) 0%, rgba(29, 78, 216, 0.006) 40%, transparent 70%);
+    }
+  }
+
+  @keyframes float-1 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    25% { transform: translate(30px, -20px) scale(1.05); }
+    50% { transform: translate(-20px, -40px) scale(0.95); }
+    75% { transform: translate(-40px, 20px) scale(1.02); }
+  }
+
+  @keyframes float-2 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(-25px, 30px) scale(0.98); }
+    66% { transform: translate(40px, -15px) scale(1.03); }
+  }
+
+  @keyframes float-3 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(25px, 35px) scale(0.96); }
+  }
+
+  @keyframes rotate-float-1 {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(15px, -25px) rotate(90deg); }
+    50% { transform: translate(-30px, -10px) rotate(180deg); }
+    75% { transform: translate(20px, 15px) rotate(270deg); }
+  }
+
+  @keyframes rotate-float-2 {
+    0%, 100% { transform: translate(0, 0) rotate(360deg); }
+    50% { transform: translate(-20px, 25px) rotate(180deg); }
+  }
+
+  @keyframes triangle-float-1 {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    33% { transform: translate(20px, -15px) rotate(120deg); }
+    66% { transform: translate(-15px, 25px) rotate(240deg); }
+  }
+
+  @keyframes triangle-float-2 {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(30px, -20px); }
+  }
+
+  @keyframes small-float-1 {
+    0%, 100% { transform: translate(0, 0); }
+    25% { transform: translate(10px, -15px); }
+    50% { transform: translate(-8px, -25px); }
+    75% { transform: translate(-12px, 10px); }
+  }
+
+  @keyframes small-float-2 {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(15px, 20px); }
+  }
+
+  @keyframes small-rotate-float {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    33% { transform: translate(-10px, 12px) rotate(120deg); }
+    66% { transform: translate(8px, -8px) rotate(240deg); }
+  }
+
+  @keyframes pulse-1 {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.2; }
+    50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.1; }
+  }
+
+  @keyframes pulse-2 {
+    0%, 100% { transform: scale(1); opacity: 0.15; }
+    50% { transform: scale(1.05); opacity: 0.08; }
+  }
+
+  /* Animation Classes */
+  .animate-gradient-shift {
+    animation: gradient-shift 45s ease-in-out infinite;
+  }
+
+  .animate-gradient-shift-2 {
+    animation: gradient-shift-2 60s ease-in-out infinite reverse;
+  }
+
+  .animate-float-1 {
+    animation: float-1 50s ease-in-out infinite;
+  }
+
+  .animate-float-2 {
+    animation: float-2 40s ease-in-out infinite reverse;
+  }
+
+  .animate-float-3 {
+    animation: float-3 35s ease-in-out infinite;
+  }
+
+  .animate-rotate-float-1 {
+    animation: rotate-float-1 60s ease-in-out infinite;
+  }
+
+  .animate-rotate-float-2 {
+    animation: rotate-float-2 45s ease-in-out infinite reverse;
+  }
+
+  .animate-triangle-float-1 {
+    animation: triangle-float-1 55s ease-in-out infinite;
+  }
+
+  .animate-triangle-float-2 {
+    animation: triangle-float-2 42s ease-in-out infinite reverse;
+  }
+
+  .animate-small-float-1 {
+    animation: small-float-1 30s ease-in-out infinite;
+  }
+
+  .animate-small-float-2 {
+    animation: small-float-2 25s ease-in-out infinite reverse;
+  }
+
+  .animate-small-rotate-float {
+    animation: small-rotate-float 33s ease-in-out infinite;
+  }
+
+  .animate-pulse-1 {
+    animation: pulse-1 50s ease-in-out infinite;
+  }
+
+  .animate-pulse-2 {
+    animation: pulse-2 65s ease-in-out infinite reverse;
+  }
+
+  /* Apple-style hover animations */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideInFromTop {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* Apple-style dropdown animations */
+  .dropdown-enter {
+    animation: fadeInUp 0.3s ease-out;
+  }
+
+  .dropdown-exit {
+    animation: fadeInUp 0.2s ease-in reverse;
+  }
+
+  /* Smooth hover transitions */
+  .hover-lift {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  }
+
+  /* Apple-style button hover effects */
+  .apple-hover {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .apple-hover:hover {
+    transform: scale(1.05);
+  }
+
+  .apple-hover:active {
+    transform: scale(0.95);
+  }
+
+  /* Enhanced dropdown animations */
+  .dropdown-menu {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-origin: top center;
+  }
+
+  .dropdown-menu:hover {
+    transform: scale(1.02);
+  }
+
+  /* Smooth opacity transitions */
+  .fade-in {
+    animation: fadeInUp 0.3s ease-out;
+  }
+
+  .slide-down {
+    animation: slideInFromTop 0.3s ease-out;
+  }
+
+  .scale-in {
+    animation: scaleIn 0.3s ease-out;
+  }
+}
